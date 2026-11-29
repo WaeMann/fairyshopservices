@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /account.php
+Disallow: /my.php
+Disallow: /receipt.php
+Disallow: /register.php
+Disallow: /login.php
+Disallow: /file.php
+Disallow: /app/
+Disallow: /config/
+Disallow: /data/

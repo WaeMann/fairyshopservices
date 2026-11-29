@@ -1,0 +1,40 @@
+Options -Indexes -MultiViews
+ServerSignature Off
+LimitRequestBody 6291456
+ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php
+AddDefaultCharset UTF-8
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+<FilesMatch "^\.|\.(xml|md|log|bak|zip|json|tmp|sql|ini|sh)$|^(?!robots\.txt$).+\.txt$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(config|lib)\.php$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+<IfModule mod_php.c>
+  php_flag display_errors off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag display_errors off
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "same-origin"
+  Header always unset X-Powered-By
+  <FilesMatch "\.(css|js|svg|webp|jpg|jpeg|png|gif|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml text/plain
+</IfModule>
+<IfModule mod_php.c>
+  php_flag expose_php off
+</IfModule>
